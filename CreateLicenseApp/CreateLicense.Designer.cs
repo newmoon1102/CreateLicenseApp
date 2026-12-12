@@ -51,6 +51,7 @@
             this.picExtra = new System.Windows.Forms.PictureBox();
             this.txtExtra = new System.Windows.Forms.TextBox();
             this.dlgImage = new System.Windows.Forms.OpenFileDialog();
+            this.btnSync = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.picExtra)).BeginInit();
             this.SuspendLayout();
             // 
@@ -213,6 +214,17 @@
             this.label4.TabIndex = 12;
             this.label4.Text = "Mã yêu cầu:";
             // 
+            // btnSync
+            // 
+            this.btnSync.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSync.Location = new System.Drawing.Point(40, 392);
+            this.btnSync.Name = "btnSync";
+            this.btnSync.Size = new System.Drawing.Size(140, 28);
+            this.btnSync.TabIndex = 15;
+            this.btnSync.Text = "Sync iCloud";
+            this.btnSync.UseVisualStyleBackColor = true;
+            this.btnSync.Click += new System.EventHandler(this.btnSync_Click);
+            // 
             // lbExtra
             // 
             this.lbExtra.AutoSize = true;
@@ -277,6 +289,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Teal;
             this.ClientSize = new System.Drawing.Size(611, 431);
+            this.Controls.Add(this.btnSync);
             this.Controls.Add(this.txtExtra);
             this.Controls.Add(this.picExtra);
             this.Controls.Add(this.btnRemoveImage);
@@ -338,6 +351,7 @@
         private System.Windows.Forms.PictureBox picExtra;
         private System.Windows.Forms.TextBox txtExtra;
         private System.Windows.Forms.OpenFileDialog dlgImage;
+        private System.Windows.Forms.Button btnSync;
     }
 }
 
