@@ -45,6 +45,13 @@
             this.fbDialog = new System.Windows.Forms.FolderBrowserDialog();
             this.txtRequest = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.lbExtra = new System.Windows.Forms.Label();
+            this.btnAttach = new System.Windows.Forms.Button();
+            this.btnRemoveImage = new System.Windows.Forms.Button();
+            this.picExtra = new System.Windows.Forms.PictureBox();
+            this.txtExtra = new System.Windows.Forms.TextBox();
+            this.dlgImage = new System.Windows.Forms.OpenFileDialog();
+            ((System.ComponentModel.ISupportInitialize)(this.picExtra)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -153,7 +160,7 @@
             // btnCreate
             // 
             this.btnCreate.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCreate.Location = new System.Drawing.Point(200, 224);
+            this.btnCreate.Location = new System.Drawing.Point(200, 392);
             this.btnCreate.Name = "btnCreate";
             this.btnCreate.Size = new System.Drawing.Size(107, 28);
             this.btnCreate.TabIndex = 7;
@@ -164,7 +171,7 @@
             // btnCopy
             // 
             this.btnCopy.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCopy.Location = new System.Drawing.Point(338, 224);
+            this.btnCopy.Location = new System.Drawing.Point(338, 392);
             this.btnCopy.Name = "btnCopy";
             this.btnCopy.Size = new System.Drawing.Size(106, 28);
             this.btnCopy.TabIndex = 8;
@@ -175,7 +182,7 @@
             // btnSave
             // 
             this.btnSave.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSave.Location = new System.Drawing.Point(478, 224);
+            this.btnSave.Location = new System.Drawing.Point(478, 392);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(106, 28);
             this.btnSave.TabIndex = 9;
@@ -206,12 +213,75 @@
             this.label4.TabIndex = 12;
             this.label4.Text = "Mã yêu cầu:";
             // 
+            // lbExtra
+            // 
+            this.lbExtra.AutoSize = true;
+            this.lbExtra.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbExtra.Location = new System.Drawing.Point(20, 218);
+            this.lbExtra.Name = "lbExtra";
+            this.lbExtra.Size = new System.Drawing.Size(111, 17);
+            this.lbExtra.TabIndex = 13;
+            this.lbExtra.Text = "Thông tin thêm:";
+            // 
+            // btnAttach
+            // 
+            this.btnAttach.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAttach.Location = new System.Drawing.Point(140, 212);
+            this.btnAttach.Name = "btnAttach";
+            this.btnAttach.Size = new System.Drawing.Size(120, 28);
+            this.btnAttach.TabIndex = 10;
+            this.btnAttach.Text = "Đính kèm ảnh";
+            this.btnAttach.UseVisualStyleBackColor = true;
+            this.btnAttach.Click += new System.EventHandler(this.btnAttach_Click);
+            // 
+            // btnRemoveImage
+            // 
+            this.btnRemoveImage.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRemoveImage.Location = new System.Drawing.Point(270, 212);
+            this.btnRemoveImage.Name = "btnRemoveImage";
+            this.btnRemoveImage.Size = new System.Drawing.Size(90, 28);
+            this.btnRemoveImage.TabIndex = 11;
+            this.btnRemoveImage.Text = "Xóa ảnh";
+            this.btnRemoveImage.UseVisualStyleBackColor = true;
+            this.btnRemoveImage.Click += new System.EventHandler(this.btnRemoveImage_Click);
+            // 
+            // picExtra
+            // 
+            this.picExtra.BackColor = System.Drawing.Color.White;
+            this.picExtra.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picExtra.Location = new System.Drawing.Point(140, 248);
+            this.picExtra.Name = "picExtra";
+            this.picExtra.Size = new System.Drawing.Size(130, 130);
+            this.picExtra.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picExtra.TabIndex = 14;
+            this.picExtra.TabStop = false;
+            // 
+            // txtExtra
+            // 
+            this.txtExtra.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtExtra.Location = new System.Drawing.Point(282, 248);
+            this.txtExtra.Multiline = true;
+            this.txtExtra.Name = "txtExtra";
+            this.txtExtra.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtExtra.Size = new System.Drawing.Size(303, 130);
+            this.txtExtra.TabIndex = 12;
+            // 
+            // dlgImage
+            // 
+            this.dlgImage.Filter = "Hình ảnh (*.png;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Tất cả (*.*)|*.*";
+            this.dlgImage.Title = "Chọn hình ảnh đính kèm (ví dụ: mã QR)";
+            // 
             // frmCreateLicense
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Teal;
-            this.ClientSize = new System.Drawing.Size(611, 263);
+            this.ClientSize = new System.Drawing.Size(611, 431);
+            this.Controls.Add(this.txtExtra);
+            this.Controls.Add(this.picExtra);
+            this.Controls.Add(this.btnRemoveImage);
+            this.Controls.Add(this.btnAttach);
+            this.Controls.Add(this.lbExtra);
             this.Controls.Add(this.txtRequest);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.btnSave);
@@ -231,13 +301,14 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(627, 302);
+            this.MaximumSize = new System.Drawing.Size(627, 470);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(627, 302);
+            this.MinimumSize = new System.Drawing.Size(627, 470);
             this.Name = "frmCreateLicense";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Create License App";
             this.Load += new System.EventHandler(this.frmCreateLicense_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.picExtra)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -261,6 +332,12 @@
         private System.Windows.Forms.FolderBrowserDialog fbDialog;
         private System.Windows.Forms.TextBox txtRequest;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lbExtra;
+        private System.Windows.Forms.Button btnAttach;
+        private System.Windows.Forms.Button btnRemoveImage;
+        private System.Windows.Forms.PictureBox picExtra;
+        private System.Windows.Forms.TextBox txtExtra;
+        private System.Windows.Forms.OpenFileDialog dlgImage;
     }
 }
 
