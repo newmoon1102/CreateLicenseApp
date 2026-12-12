@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -8,6 +9,7 @@ namespace CreateLicenseApp
     public partial class frmCreateLicense : Form
     {
         private string key = "";
+        private string imagePath = "";
 
         public frmCreateLicense()
         {
@@ -182,6 +184,18 @@ namespace CreateLicenseApp
                         }
                         csvRow = string.Format("{0}: {1}", "Mã kích hoạt", txtLicense.Text);
                         stream.WriteLine(csvRow);
+                        if (txtExtra.Text.Trim() != "")
+                        {
+                            csvRow = string.Format("{0}: {1}", "Thông tin thêm", txtExtra.Text.Trim());
+                            stream.WriteLine(csvRow);
+                        }
+                        if (imagePath != "" && File.Exists(imagePath))
+                        {
+                            string imageName = "license_image" + Path.GetExtension(imagePath).ToLower();
+                            File.Copy(imagePath, Path.Combine(fbDialog.SelectedPath, imageName), true);
+                            csvRow = string.Format("{0}: {1}", "Hình ảnh đính kèm", imageName);
+                            stream.WriteLine(csvRow);
+                        }
                     }
 
                     MessageBox.Show("Mã khóa học đã lưu thành công.", "Hoàn thành", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -191,6 +205,45 @@ namespace CreateLicenseApp
             {
                 MessageBox.Show("Lưu mã thất bại. Vui lòng thử lại sau.","Lỗi",MessageBoxButtons.OK,MessageBoxIcon.Error);
             }
+        }
+
+        private void btnAttach_Click(object sender, EventArgs e)
+        {
+            if (dlgImage.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                // Đọc vào bộ nhớ để không khóa file gốc
+                using (var src = new Bitmap(dlgImage.FileName))
+                {
+                    var bmp = new Bitmap(src);
+                    ClearImage();
+                    picExtra.Image = bmp;
+                }
+                imagePath = dlgImage.FileName;
+            }
+            catch
+            {
+                MessageBox.Show("Không thể mở hình ảnh. Vui lòng chọn file ảnh hợp lệ.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnRemoveImage_Click(object sender, EventArgs e)
+        {
+            ClearImage();
+        }
+
+        private void ClearImage()
+        {
+            if (picExtra.Image != null)
+            {
+                picExtra.Image.Dispose();
+                picExtra.Image = null;
+            }
+            imagePath = "";
         }
     }
 }
